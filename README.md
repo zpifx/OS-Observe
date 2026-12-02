@@ -9,4 +9,4 @@ Just run
 ```bash
 ./build all
 ```
-This builds **oso.img** (and later **os.iso**) files.
+This builds **oso.img** (and later **oso.iso**) files.
