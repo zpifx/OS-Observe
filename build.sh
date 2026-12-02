@@ -3,9 +3,10 @@
 build-superboot() {
 	echo "Building SuperBoot"
 	mkdir -p out/bin
-	as -o out/stage1.o SuperBoot/stage1.S
-	as -o out/boot.o SuperBoot/boot.S
-	ld -T SuperBoot/linker.ld --oformat binary -o out/bin/SuperBoot.bin out/stage1.o out/boot.o
+	as --32 -o out/stage1.o SuperBoot/stage1.S
+	gcc -m16 -ffreestanding -fno-pie -fno-stack-protector -fno-asynchronous-unwind-tables -fno-unwind-tables -Os -nostdlib -c SuperBoot/main.c -o out/main.o
+	gcc -m16 -ffreestanding -fno-pie -fno-stack-protector -fno-asynchronous-unwind-tables -fno-unwind-tables -Os -nostdlib -c SuperBoot/fat16.c -o out/fat16.o
+	ld -m elf_i386 -T SuperBoot/linker.ld --oformat binary -o out/bin/SuperBoot.bin out/stage1.o out/main.o out/fat16.o
 }
 
 build-all() {

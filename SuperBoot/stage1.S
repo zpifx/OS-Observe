@@ -2,11 +2,11 @@
 .section .boot, "ax"
 
 _head:
-	jmp _start
+	jmp _load_stage2
 	nop
 	.fill 90 - (. - _head), 1, 0
 
-_start:
+_load_stage2:
 	cli
 	xorw %ax, %ax
 	movw %ax, %ds
@@ -27,7 +27,7 @@ _start:
 	int $0x13
 	jc disk_error
 
-	jmp _head_main
+	jmp _start
 
 halt_cpu:
 	hlt
@@ -47,5 +47,5 @@ boot_drive: .byte 0
 beep_disk_fail: .ascii "fail\007\007\007\007\007"
 
 boot_signature:
-	.fill 510 - (. - _head), 1, 0
+	.org 510
 	.word 0xaa55
