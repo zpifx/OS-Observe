@@ -1,0 +1,5 @@
+_-_- NOTES -_-_
+
+ * SuperBoot should have a simple command line system for launching and/or fixing your MBR instances. 
+	 * Boot files (*.JT) are stored in a FAT16 filesystem that is 1MB in size. 
+	 * The files are 512 bytes each (Padded).

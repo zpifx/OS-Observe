@@ -1,0 +1,3 @@
+_-_- NOTES -_-_
+
+ * Kernel should be able to fit on a floppy drive (NOT LOADED FROM A FLOPPY), this is so I can make the i386-retro installer use a floppy installer if the user wants to, as it would mean there is only a two floppy install.
